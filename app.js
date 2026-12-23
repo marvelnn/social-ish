@@ -159,10 +159,11 @@
     return `<div class="screen home"><div class="inner">
       <div class="bar"><button class="solid" data-move="catalog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="3.5" r="3"/><circle cx="12.5" cy="3.5" r="3"/><circle cx="3.5" cy="12.5" r="3"/><circle cx="12.5" cy="12.5" r="3"/></svg>Catalog</button>
       <button class="link" data-move="catalog" aria-label="${s.players} people, drinks ${s.drinks ? 'on' : 'off'}. Change">${s.players} people, drinks ${s.drinks ? 'on' : 'off'}</button></div>
-      <h1 tabindex="-1">${logo}</h1>
-      <p class="tagline">An acceptable excuse to get a little personal.</p>
+      <h1 tabindex="-1">Get a little personal.</h1>
+      <p class="intro">For strangers, friends, and everyone somewhere in between.</p>
       <div class="grid">${ORDER.map((id) => `<button class="tile" data-move="game" data-value="${id}" ${color(id)}><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>${art(GAMES[id])}<span>${GAMES[id].name}</span></button>`).join('')}
       <button class="tile random" data-move="random"><span>Pick one for us</span></button></div>
+      ${logo}
     </div></div>`;
   }
   function catalog() {

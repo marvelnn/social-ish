@@ -1,6 +1,6 @@
 # social-ish
 
-**An acceptable excuse to get a little personal.**
+**Get a little personal.** For strangers, friends, and everyone somewhere in between.
 
 social-ish is a phone-first website with five games for people hanging out in person. Pick one, pass the phone, and learn something about each other. There is nothing to download and no account.
 
