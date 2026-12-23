@@ -39,4 +39,4 @@ To run it, open `index.html` in a browser. There is no build step.
 
 ## Credits
 
-Headlines are set in [Unbounded](https://fonts.google.com/specimen/Unbounded) and small text in [Figtree](https://fonts.google.com/specimen/Figtree). Both are used under the SIL Open Font License (see `fonts/`).
+The title page is set in [Caveat Brush](https://fonts.google.com/specimen/Caveat+Brush), questions and buttons in [Unbounded](https://fonts.google.com/specimen/Unbounded) and small text in [Figtree](https://fonts.google.com/specimen/Figtree). All three are used under the SIL Open Font License (see `fonts/`).

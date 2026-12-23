@@ -13,6 +13,7 @@
 }
 
 @font-face { font-family: "Display"; font-weight: 700; font-display: swap; src: url(fonts/display.woff2) format("woff2"); }
+@font-face { font-family: "Title"; font-weight: 400; font-display: swap; src: url(fonts/title.woff2) format("woff2"); }
 @font-face { font-family: "Text"; font-weight: 500; font-display: swap; src: url(fonts/text-500.woff2) format("woff2"); }
 @font-face { font-family: "Text"; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2) format("woff2"); }
 
@@ -144,3 +145,14 @@ h1:focus, h2:focus, .prompt:focus { outline: none; }
 .big.line { font-size: calc(19px * var(--fit)); }
 @media (min-width: 760px) { .tile span { font-size: calc(26px * var(--fit)); max-width: 170px; } }
 @media (max-width: 350px) { .tile span { font-size: calc(17px * var(--fit)); max-width: 112px; } .prompt { font-size: calc(34px * var(--fit)); } .prompt.long { font-size: calc(30px * var(--fit)); } .home h1 { font-size: calc(46px * var(--fit)); } }
+
+/* Title page: handwritten headline and game names, with room to scroll down to the logo */
+.home { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.home h1 { margin-top: 28px; font: 400 76px/.95 "Title", "Bradley Hand", cursive; letter-spacing: -.01em; }
+.home .intro { margin-top: 14px; font-size: 19px; }
+.home .grid { margin-top: 30px; gap: 16px 12px; }
+.home .tile span { font: 400 27px/.95 "Title", "Bradley Hand", cursive; letter-spacing: 0; max-width: 140px; }
+.home .tile span { text-wrap: balance; }
+.home .logo { width: 128px; margin-top: 44px; }
+@media (min-width: 760px) { .home h1 { font-size: 120px; } .home .intro { font-size: 24px; } .home .tile span { font-size: 36px; max-width: 180px; } .home .grid { gap: 24px; } .home .logo { width: 160px; } }
+@media (max-width: 350px) { .home h1 { font-size: 64px; } .home .tile span { font-size: 23px; max-width: 116px; } }
