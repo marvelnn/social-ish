@@ -7,14 +7,18 @@
   --dilemma: #FFD65C;
   --spectrum: #86ABFF;
   --take: #7FE0B5;
+  /* Headline font size and spacing, tuned to the display font */
+  --fit: 0.8;
+  --tight: -0.03em;
 }
 
-@font-face { font-family: "Familjen Grotesk"; font-weight: 500; font-display: swap; src: url(fonts/familjen-500.woff2) format("woff2"); }
-@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: swap; src: url(fonts/familjen-700.woff2) format("woff2"); }
+@font-face { font-family: "Display"; font-weight: 700; font-display: swap; src: url(fonts/display.woff2) format("woff2"); }
+@font-face { font-family: "Text"; font-weight: 500; font-display: swap; src: url(fonts/text-500.woff2) format("woff2"); }
+@font-face { font-family: "Text"; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2) format("woff2"); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--pale); color: var(--ink); font: 500 17px/1.35 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--pale); color: var(--ink); font: 500 17px/1.35 "Text", "Helvetica Neue", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
 h1, h2, p, ol { margin: 0; padding: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid #2F6BFF; outline-offset: 3px; }
@@ -35,8 +39,9 @@ h1:focus, h2:focus, .prompt:focus { outline: none; }
 .done .logo circle { fill: currentColor; }
 
 /* Home */
-.home h1 { margin-top: 22px; font-size: 37px; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
-.home .intro { text-wrap: balance; margin-top: 10px; max-width: 370px; line-height: 1.3; }
+.home h1 { margin-top: 20px; line-height: 0; }
+.home h1 .logo { width: 100%; margin: 0; }
+.home .tagline { margin-top: 16px; font: 700 calc(24px * var(--fit))/1.2 "Display", sans-serif; letter-spacing: var(--tight); text-wrap: balance; }
 .grid { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
 .tile .art { position: relative; width: 34%; height: 34%; }
@@ -114,16 +119,30 @@ h1:focus, h2:focus, .prompt:focus { outline: none; }
 
 @media (min-width: 760px) {
   .home .inner { max-width: 720px; }
-  .home h1 { font-size: 56px; margin-top: 40px; }
-  .home .intro { font-size: 20px; max-width: 520px; }
+  .home h1 { margin-top: 40px; }
+  .home h1 .logo { width: 520px; }
+  .home .tagline { font-size: calc(32px * var(--fit)); max-width: 520px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
   .tile span { font-size: 26px; max-width: 150px; }
   .tile.random span { max-width: 112px; }
 }
 @media (max-width: 350px) {
   .tile span { font-size: 18px; }
-  .home h1 { font-size: 32px; }
   .prompt { font-size: 36px; }
   .prompt.long { font-size: 31px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* Headline font */
+.tile span, .row b, .catalog h2, .rules h2, .prompt, .count, .big { font-family: "Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; letter-spacing: var(--tight); }
+.tile span { font-size: calc(20px * var(--fit)); line-height: 1.05; max-width: 134px; }
+.row b { font-size: calc(18px * var(--fit)); }
+.catalog h2 { font-size: calc(32px * var(--fit)); }
+.rules h2 { font-size: calc(clamp(44px, 14vw, 54px) * var(--fit)); line-height: 1; }
+.prompt { font-size: calc(41px * var(--fit)); line-height: 1.08; }
+.prompt.long { font-size: calc(35px * var(--fit)); }
+.done .prompt { font-size: calc(46px * var(--fit)); line-height: 1.04; }
+.big { font-size: calc(22px * var(--fit)); }
+.big.line { font-size: calc(19px * var(--fit)); }
+@media (min-width: 760px) { .tile span { font-size: calc(26px * var(--fit)); max-width: 170px; } }
+@media (max-width: 350px) { .tile span { font-size: calc(17px * var(--fit)); max-width: 112px; } .prompt { font-size: calc(34px * var(--fit)); } .prompt.long { font-size: calc(30px * var(--fit)); } }

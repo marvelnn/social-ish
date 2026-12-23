@@ -1,6 +1,6 @@
 # social-ish
 
-**Games that get you talking.** A socially acceptable excuse to get a little too personal.
+**An acceptable excuse to get a little personal.**
 
 social-ish is a phone-first website with five games for people hanging out in person. Pick one, pass the phone, and learn something about each other. There is nothing to download and no account.
 
@@ -39,4 +39,4 @@ To run it, open `index.html` in a browser. There is no build step.
 
 ## Credits
 
-Set in [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), used under the SIL Open Font License (see `fonts/LICENSE`).
+Headlines are set in [Unbounded](https://fonts.google.com/specimen/Unbounded) and small text in [Figtree](https://fonts.google.com/specimen/Figtree). Both are used under the SIL Open Font License (see `fonts/`).
