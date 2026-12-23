@@ -1,6 +1,8 @@
-# Social games for whoever's in the room
+# social-ish
 
-A phone-first website with five games for people hanging out in person. Pick one, pass the phone, and learn something about each other. There is nothing to download and no account.
+**Games that get you talking.** A socially acceptable excuse to get a little too personal.
+
+social-ish is a phone-first website with five games for people hanging out in person. Pick one, pass the phone, and learn something about each other. There is nothing to download and no account.
 
 **Status:** working prototype. It has not been tested with real groups yet.
 
