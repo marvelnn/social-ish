@@ -31,7 +31,8 @@ Good get-to-know-you games need a card deck that nobody brought. The usual worka
 
 | To change | Edit |
 | --- | --- |
-| Cards, rules and game names | `cards.js` |
+| Cards (1,500: 100 per level in each game) | `cards.js` |
+| Rules, follow-up questions and game names | `games.js` |
 | Colors and sizes | `styles.css` |
 | How the games run | `app.js` |
 

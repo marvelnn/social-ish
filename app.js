@@ -1,8 +1,8 @@
-// Runs the games. The words on the cards live in cards.js, the colors in styles.css.
+// Runs the games. Cards live in cards.js, rules in games.js, colors in styles.css.
 (() => {
   const app = document.getElementById('app');
   const LEVELS = ['Easy', 'Medium', 'Hard'];
-  const SAVE_KEY = 'social-ish';
+  const SAVE_KEY = 'social-ish-2';
   const TWO_HOURS = 2 * 60 * 60 * 1000;
 
   const fresh = () => ({
@@ -10,6 +10,8 @@
     game: 'point', length: 5, level: 'Easy',
     deck: [], at: 0, phase: 'prompt', round: 1, count: 0, score: [0, 0], used: [], message: ''
   });
+  const byId = {};
+  for (const game of ORDER) for (const level of LEVELS) for (const c of CARDS[game][level]) byId[game + ':' + c.id] = c;
   let s = load();
   let timer = null, origin = null, wakeLock = null;
 
@@ -33,15 +35,15 @@
   }
 
   // ---------- Cards ----------
-  function find(game, id) {
-    const [level, n] = id.split('-');
-    return GAMES[game] && GAMES[game].cards[level] && GAMES[game].cards[level][+n];
-  }
+  function find(game, id) { return byId[game + ':' + id]; }
+  // Each card always gets the same follow-up, and neighbors get different ones.
+  function followUp(game, id) { const list = GAMES[game].followUps; return list[(parseInt(id.replace(/\D/g, ''), 10) || 0) % list.length]; }
+  const plain = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const useId = (game, id) => game + ':' + id;
-  // Groups with strangers in them only get cards that need no shared history.
+  // Some levels only make sense for groups who know each other very well.
   function allowed(game, level) {
-    return GAMES[game].cards[level].map((c, n) => ({ c, id: level + '-' + n }))
-      .filter(({ c }) => s.know === 'close' || !c.needsHistory).map(({ id }) => id);
+    if (s.know !== 'close' && (GAMES[game].closeOnly || []).includes(level)) return [];
+    return CARDS[game][level].map((c) => c.id);
   }
   const unused = (game, level) => allowed(game, level).filter((id) => !s.used.includes(useId(game, id)));
   function shuffle(list) {
@@ -186,7 +188,7 @@
     const locked = LEVELS.some((l) => !allowed(s.game, l).length);
     const notes = [];
     if (have < wanted()) notes.push(`This level has ${teams ? have / 2 + ' cards per team' : have + ' cards'} so far.`);
-    if (locked) notes.push('Deeper cards here are for groups who know each other very well.');
+    if (locked) notes.push('Hard is for groups who know each other very well.');
     return `<div class="screen rules${origin ? ' flood' : ''}" style="--c:var(--${s.game})${origin ? `;--ox:${origin[0]}px;--oy:${origin[1]}px` : ''}"><div class="inner">
       <div class="top"><button class="solid" data-move="home">All games</button>${art(g)}</div>
       <div><h2 tabindex="-1">${g.name}</h2><p class="learn">${g.learn} About ${g.minutes} minutes.</p></div>
@@ -199,8 +201,8 @@
     const g = GAMES[s.game], c = find(s.game, s.deck[s.at]), teams = inTeams();
     const [reads, plays] = s.at % 2 ? ['B', 'A'] : ['A', 'B'], last = s.at + 1 >= s.deck.length;
     const progress = teams ? `Card ${Math.floor(s.at / 2) + 1} of ${s.deck.length / 2} for Team ${plays}` : `Card ${s.at + 1} of ${s.deck.length}`;
-    let text = c.prompt, hint = '', extra = '', actions = '';
-    const choices = () => `<div><div class="choice"><b>A</b><span>${c.a}</span></div><div class="choice"><b>B</b><span>${c.b}</span></div></div>`;
+    let text = plain(c.prompt), hint = '', extra = '', actions = '';
+    const choices = () => `<div><div class="choice"><b>A</b><span>${plain(c.a)}</span></div><div class="choice"><b>B</b><span>${plain(c.b)}</span></div></div>`;
     if (s.phase === 'handoff') {
       text = `Hand the phone to Team ${reads}`; hint = `Someone new reads this time. Keep the screen away from Team ${plays}.`; actions = big('show', 'Show the card');
     } else if (s.phase === 'prompt') {
@@ -208,13 +210,13 @@
       else if (s.game === 'deeper') { hint = 'Ask everyone. Take ten quiet seconds, then each person answers or passes. You go last.'; actions = big('talk', 'Everyone’s had a turn'); }
       else { hint = s.game === 'take' ? 'Thumbs up if you agree. Thumbs down if you don’t.' : s.game === 'spectrum' ? 'Show your number on your fingers.' : ''; actions = big('count', 'Count to vote', false, 3); }
       if (s.game === 'dilemma') extra = choices();
-      if (s.game === 'spectrum') extra = `<div><div class="scale" aria-hidden="true">${Array.from({ length: 10 }, (_, n) => `<i style="height:${14 + n * 9.5}%"></i>`).join('')}</div><div class="ends"><span>1. ${c.low}</span><span>10. ${c.high}</span></div></div>`;
+      if (s.game === 'spectrum') extra = `<div><div class="scale" aria-hidden="true">${Array.from({ length: 10 }, (_, n) => `<i style="height:${14 + n * 9.5}%"></i>`).join('')}</div><div class="ends"><span>1. ${plain(c.low)}</span><span>10. ${plain(c.high)}</span></div></div>`;
     } else if (s.phase === 'go') {
       actions = teams ? big('match', 'They all matched') + big('talk', 'No match', true) : s.game === 'dilemma' && s.round === 1 ? big('twist', 'Show the twist') : big('talk', 'Talk about it');
     } else if (s.phase === 'twist') {
-      text = c.twist; hint = 'Same two choices. Vote again.'; extra = choices(); actions = big('again', 'Count to vote');
+      text = plain(c.twist); hint = 'Same two choices. Vote again.'; extra = choices(); actions = big('again', 'Count to vote');
     } else if (s.phase === 'after') {
-      text = c.followUp; hint = { point: 'One person shares why they pointed. The person chosen gets the last word.', deeper: 'Ask before you follow up.' }[s.game] || 'Hear from two people who answered differently.';
+      text = followUp(s.game, c.id); hint = { point: 'One person shares why they pointed. The person chosen gets the last word.', deeper: 'Ask before you follow up.' }[s.game] || 'Hear from two people who answered differently.';
       if (s.drinks) extra = '<p class="sip">Everyone take a sip together. Any drink counts.</p>';
       actions = big('next', last ? 'Finish' : s.game === 'deeper' ? 'Pass the phone left' : 'Next card');
       const up = LEVELS[LEVELS.indexOf(s.level) + 1];

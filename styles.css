@@ -159,3 +159,15 @@ h1:focus, h2:focus, .prompt:focus { outline: none; }
 .home .logo { width: 128px; margin-top: 44px; }
 @media (min-width: 760px) { .home h1 { font-size: 120px; } .home .intro { font-size: 24px; } .home .tile span { font-size: 36px; max-width: 180px; } .home .pick { font-size: 44px; margin-top: 44px; } .home .grid { gap: 24px; } .home .logo { width: 160px; } }
 @media (max-width: 350px) { .home h1 { font-size: 64px; } .home .tile span { font-size: 23px; max-width: 116px; } }
+
+/* Short phones: keep a whole card and its button on screen */
+@media (max-height: 700px) {
+  .prompt { font-size: calc(33px * var(--fit)); }
+  .prompt.long { font-size: calc(29px * var(--fit)); }
+  .middle { gap: 16px; padding: 8px 0; }
+  .hint { font-size: 17px; }
+  .choice { font-size: 18px; padding: 11px 16px; }
+  .scale { height: 60px; }
+  .ends { font-size: 16px; }
+  .play .big { min-height: 60px; }
+}
