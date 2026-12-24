@@ -153,6 +153,7 @@ h1:focus, h2:focus, .prompt:focus { outline: none; }
 .home .grid { margin-top: 30px; gap: 16px 12px; }
 .home .tile span { font: 400 27px/.95 "Title", "Bradley Hand", cursive; letter-spacing: 0; max-width: 140px; }
 .home .tile span { text-wrap: balance; }
+.home .intro b { display: block; text-wrap: balance; margin-bottom: 4px; }
 .home .logo { width: 128px; margin-top: 44px; }
 @media (min-width: 760px) { .home h1 { font-size: 120px; } .home .intro { font-size: 24px; } .home .tile span { font-size: 36px; max-width: 180px; } .home .grid { gap: 24px; } .home .logo { width: 160px; } }
 @media (max-width: 350px) { .home h1 { font-size: 64px; } .home .tile span { font-size: 23px; max-width: 116px; } }
