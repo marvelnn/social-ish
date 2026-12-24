@@ -1,6 +1,6 @@
 # social-ish
 
-**Get a little personal.** Games for strangers, friends, and everyone somewhere in between.
+**Get a little personal.** Games for strangers, friends, and everyone in between.
 
 social-ish is a phone-first website with five games for people hanging out in person. Pick one, pass the phone, and learn something about each other. There is nothing to download and no account.
 
