@@ -8,7 +8,7 @@ social-ish is a phone-first website with five games for people hanging out in pe
 
 ## The problem
 
-Good get-to-know-you games need a card deck that nobody brought. The usual workaround is asking an AI chat for questions and running the game by hand. This site runs the game: it hides the cards, counts down out loud, tracks turns and keeps score.
+Good get-to-know-you games need a card deck that nobody brought. The usual workaround is asking an AI chat for questions and running the game by hand. This site runs the game: it hides the cards, tracks turns and keeps score.
 
 ## The games
 
@@ -32,7 +32,7 @@ Good get-to-know-you games need a card deck that nobody brought. The usual worka
 | To change | Edit |
 | --- | --- |
 | Cards (1,500: 100 per level in each game) | `cards.js` |
-| Rules, follow-up questions and game names | `games.js` |
+| Rules, hints and game names | `games.js` |
 | Colors and sizes | `styles.css` |
 | How the games run | `app.js` |
 
