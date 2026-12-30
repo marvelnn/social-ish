@@ -73,7 +73,7 @@
   }
 
   // Gives the phone's own back button a step to undo, instead of leaving the site.
-  function enter() { if (!(history.state && history.state.inside)) history.pushState({ inside: true }, ''); }
+  function enter() { try { if (!(history.state && history.state.inside)) history.pushState({ inside: true }, ''); } catch (e) { /* the Back button on screen still works */ } }
   function openGame(id, button) {
     if (button) {
       const r = button.getBoundingClientRect();
