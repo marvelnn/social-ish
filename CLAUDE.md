@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no database, no acc
 | File | What it holds |
 | --- | --- |
 | `cards.js` | The 1,500 cards: 100 per level (Easy, Medium, Hard) in each game. Each has a unique `id` |
-| `games.js` | Game names, rules, symbols, follow-up questions, and `closeOnly` levels |
+| `games.js` | Game names, rules, symbols, the hint under each card, and `closeOnly` levels |
 | `app.js` | Runs the games and draws every screen |
 | `styles.css` | Colors (at the top), fonts and layout |
 | `index.html` | Page title, link preview and icons |
@@ -25,9 +25,13 @@ GitHub Pages publishes the `main` branch. Anything merged into `main` is live fo
 - The games are never ranked. Same-size circles, alphabetical order.
 - How well the group knows each other is separate from how deep the cards go. Every group starts on Easy, and the level never rises on its own.
 - Hard in The Pointing Game is only for groups who know each other very well.
-- The Pointing Game: teams at 6 or more players, pointing only at your own team, and pointing at yourself counts. The phone counts down from 5 out loud. With 3 to 5 players there are no teams, no score and no pointing at yourself.
+- The Pointing Game: teams at 6 or more players, pointing only at your own team, and pointing at yourself counts. Team A is yellow and Team B is blue, and the screen takes the color of the team holding the phone. When asking if a team matched, it takes that team's color. With 3 to 5 players there are no teams, no score and no pointing at yourself.
 - Only The Pointing Game keeps score.
-- Pass, Replace card and End game are always visible, with no penalty.
+- No countdowns. The person holding the phone says "3, 2, 1".
+- No follow-up question after a card.
+- At most two main buttons, side by side: the way out on the left, the way forward on the right. Skip card swaps the card, and End game is at the top. Neither has a penalty.
+- Back is at the top left of every game screen and undoes one tap, including a score.
+- Levels are chosen on the rules page, not during a game.
 - Drinks are optional. When on, everyone sips together after each card, and any drink counts. A sip is never a penalty for losing, passing or sharing.
 - Never ask for or store what people say. Only settings and the place in the game are saved, on the phone, for two hours.
 
@@ -48,9 +52,7 @@ GitHub Pages publishes the `main` branch. Anything merged into `main` is live fo
 
 ## Open questions
 
-- Pointing Game: keep counting from 5 with self-pointing in teams, or count from 3 without it?
 - Drinks: a sip after every card, or every third card?
 - Moral Dilemmas: mix in hot takes and this-or-that? It would overlap with Defend Your Take.
-- The spoken countdown has not been confirmed on a real phone.
 - The cards have not been tested with real groups. Friend tests decide which ones to cut.
 - Someone else registered social-ish.com and social-ish.app in December 2026. The owner is considering playsocialish.com.

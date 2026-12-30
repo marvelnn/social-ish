@@ -9,7 +9,7 @@
 //   twist       the hidden fact shown after the first vote (Moral Dilemmas)
 //   low, high   what 1 and 10 mean (The Spectrum)
 //
-// Rules, follow-up questions and game names are in games.js.
+// Rules, hints and game names are in games.js.
 
 const CARDS = {
   deeper: {
